@@ -1,5 +1,6 @@
 from sklearn.model_selection import StratifiedKFold, cross_val_score, GridSearchCV
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.ensemble import RandomForestClassifier
 
 
 def find_optimal_params(
@@ -40,6 +41,14 @@ def find_optimal_model(
         "KNeighborsClassifier": (
             KNeighborsClassifier,
             {"n_neighbors": list(range(1, 100, 2))},
+        ),
+        "RandomForestClassifier": (
+            RandomForestClassifier,
+            {
+                "n_estimators": [50, 100, 200],
+                "max_depth": [None, 5, 10, 20],
+                "min_samples_split": [2, 5, 10],
+            },
         ),
     }
 
